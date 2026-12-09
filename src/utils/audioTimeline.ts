@@ -22,7 +22,10 @@ export function validateAudioAsset(file: File): string[] {
   const errors: string[] = [];
   const supported = ['audio/mpeg', 'audio/mp3', 'audio/wav', 'audio/x-wav', 'audio/mp4', 'audio/aac', 'audio/ogg'];
 
-  if (!supported.includes(file.type.toLower && file.type.toLowerCase()) && !/\.(mp3|wav|m4a|aac|ogg)$/i.test(file.name)) {
+  const typeSupported = supported.includes(file.type.toLowerCase());
+  const extensionSupported = /\.(mp3|wav|m4a|aac|ogg)$/i.test(file.name);
+
+  if (!typeSupported && !extensionSupported) {
     errors.push('Unsupported file type. Upload MP3, WAV, M4A/AAC, or OGG audio.');
   }
   if (file.size > 100 * 1024 * 1024) {

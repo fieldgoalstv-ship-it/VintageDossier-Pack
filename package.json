@@ -2,9 +2,13 @@
   "name": "ai-remotion-video-studio",
   "private": true,
   "scripts": {
+    "studio": "remotion studio",
     "dev": "remotion studio",
-    "build": "remotion render src/index.ts Out/out.mp4 --composition=CelebrityDossier",
-    "render": "remotion render src/index.ts CelebrityDossier Out/out.mp4"
+    "render": "remotion render src/index.ts CelebrityDossier Out/out.mp4",
+    "render:short": "remotion render src/index.ts CelebrityDossier Out/short.mp4",
+    "render:landscape": "remotion render src/index.ts CelebrityDossier Out/landscape.mp4 --width=1920 --height=1080",
+    "check": "tsc --noEmit",
+    "build": "npm run check && remotion render src/index.ts CelebrityDossier Out/out.mp4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.240",

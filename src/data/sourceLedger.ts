@@ -20,24 +20,10 @@ export type SourceLedger = {
 };
 
 export function createSourceLedger(subject: string, sport: string): SourceLedger {
-  return {
-    subject,
-    sport,
-    researchedAt: new Date().toISOString(),
-    facts: []
-  };
+  return {subject, sport, researchedAt: new Date().toISOString(), facts: []};
 }
 
-export function addDocumentedFact(
-  ledger: SourceLedger,
-  fact: DocumentedFact
-): SourceLedger {
-  if (fact.sources.length === 0) {
-    return ledger;
-  }
-
-  return {
-    ...ledger,
-    facts: [...ledger.facts, fact]
-  };
+export function addDocumentedFact(ledger: SourceLedger, fact: DocumentedFact): SourceLedger {
+  if (fact.sources.length === 0) return ledger;
+  return {...ledger, facts: [...ledger.facts, fact]};
 }

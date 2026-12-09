@@ -1,6 +1,13 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Img, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, Img, Sequence, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import './styles.css';
+
+export type SoundEffectProps = {
+  url: string;
+  name: 'sting' | 'archive-pulse' | 'page-turn' | 'tension-rise' | 'resolution';
+  startSeconds: number;
+  volume?: number;
+};
 
 export type DossierProps = {
   title: string;
@@ -10,12 +17,7 @@ export type DossierProps = {
   sources: string[];
   imageUrl?: string;
   audioUrl?: string;
-  soundEffects?: Array<{
-    url: string;
-    name: 'sting' | 'archive-pulse' | 'page-turn' | 'tension-rise' | 'resolution';
-    startSeconds: number;
-    volume?: number;
-  }>;
+  soundEffects?: SoundEffectProps[];
 };
 
 export const defaultProps: DossierProps = {
@@ -43,13 +45,25 @@ export const CelebrityDossier: React.FC<DossierProps> = (props) => {
   const intro = interpolate(frame, [0, 30], [0, 1], {extrapolateRight: 'clamp'});
   const outroStart = durationInFrames - sceneLength;
 
+  const audioAndEffects = (
+    <>
+      {props.audioUrl ? <Audio src={props.audioUrl} /> : null}
+      {(props.soundEffects ?? []).map((effect) => {
+        const startFrame = Math.round(effect.startSeconds * fps);
+        if (startFrame >= durationInFrames) return null;
+        return (
+          <Sequence key={`${effect.name}-${effect.startSeconds}`} from={startFrame}>
+            <Audio src={effect.url} volume={effect.volume ?? 0.22} />
+          </Sequence>
+        );
+      })}
+    </>
+  );
+
   if (frame >= outroStart) {
     return (
       <AbsoluteFill className="outro">
-        {props.audioUrl ? <Audio src={props.audioUrl} /> : null}
-        {props.soundEffects?.filter((effect) => Math.abs(frame / fps - effect.startSeconds) < 4).map((effect) => (
-          <Audio key={`${effect.name}-${effect.startSeconds}`} src={effect.url} startFrom={0} volume={effect.volume ?? 0.22} />
-        ))}
+        {audioAndEffects}
         <div className="stamp">THE DOSSIER</div>
         <h1>What the record shows<br/>matters more than the myth.</h1>
         <div className="sources">
@@ -62,11 +76,8 @@ export const CelebrityDossier: React.FC<DossierProps> = (props) => {
   if (frame < introEnd) {
     return (
       <AbsoluteFill className="intro" style={{opacity: intro}}>
+        {audioAndEffects}
         {props.imageUrl ? <Img src={props.imageUrl} className="backgroundImage" /> : null}
-        {props.audioUrl ? <Audio src={props.audioUrl} /> : null}
-        {props.soundEffects?.filter((effect) => Math.abs(frame / fps - effect.startSeconds) < 4).map((effect) => (
-          <Audio key={`${effect.name}-${effect.startSeconds}`} src={effect.url} startFrom={0} volume={effect.volume ?? 0.22} />
-        ))}
         <div className="vignette" />
         <div className="content">
           <div className="eyebrow">{props.eyebrow}</div>
@@ -79,11 +90,8 @@ export const CelebrityDossier: React.FC<DossierProps> = (props) => {
 
   return (
     <AbsoluteFill className="scene">
+      {audioAndEffects}
       {props.imageUrl ? <Img src={props.imageUrl} className="backgroundImage" /> : null}
-      {props.audioUrl ? <Audio src={props.audioUrl} /> : null}
-      {props.soundEffects?.filter((effect) => Math.abs(frame / fps - effect.startSeconds) < 4).map((effect) => (
-        <Audio key={`${effect.name}-${effect.startSeconds}`} src={effect.url} startFrom={0} volume={effect.volume ?? 0.22} />
-      ))}
       <div className="vignette" />
       <div className="fact" style={{opacity: reveal, transform: `translateY(${interpolate(reveal, [0, 1], [60, 0])}px)`}}>
         <div className="counter">CHAPTER {String(factIndex + 1).padStart(2, '0')} / {String(sceneCount).padStart(2, '0')}</div>
