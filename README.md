@@ -1,8 +1,8 @@
 # VintageDossier Sports Remotion Studio
 
-A vintage documentary-style vertical video studio for verified sports stories, with modules for research, scripts, licensed image discovery, narration, sound effects, captions, rendering, and publication checks.
+A documentary-style sports video project built with Remotion. It includes a script-to-image research helper and an AI-assisted scene-plan command with a selectable OpenAI or Gemini provider.
 
-## Start
+## Start Remotion Studio
 
 ```bash
 npm install
@@ -18,32 +18,31 @@ npm run render:landscape
 npm run build
 ```
 
-## Turn a script into an image plan
+## Create an AI scene plan (choose OpenAI or Gemini)
 
-Save your narration as `script.txt` and separate intended scenes with blank lines. Then run:
+Save narration as `script.txt`, configure the selected provider's API key as a Codespaces secret, then run one of these:
+
+```bash
+node scripts/ai-production-plan.mjs --provider=openai --script=script.txt --subject="Athlete name" --sport="boxing" --out=Out/production-plan.json
+```
+
+```bash
+node scripts/ai-production-plan.mjs --provider=gemini --script=script.txt --subject="Athlete name" --sport="boxing" --out=Out/production-plan.json
+```
+
+The output contains scene narration, visual descriptions, image search phrases, fallback illustration prompts, overlay text, and source-check notes. Details and secure API key setup: [docs/AI-PRODUCTION-PLAN.md](docs/AI-PRODUCTION-PLAN.md).
+
+## Image search helper
 
 ```bash
 npm run plan:images -- --script=script.txt --subject="Athlete name" --sport="boxing" --out=Out/image-plan.json
 ```
 
-The planner searches Wikimedia Commons for each script beat and writes image candidates, source/license details, fallback search links, and a conceptual-illustration prompt when a beat needs a fallback. See [docs/SCRIPT-TO-IMAGES.md](docs/SCRIPT-TO-IMAGES.md). It does not automatically download images or place them into the video; review rights and relevance before using anything.
+This searches Wikimedia Commons and records candidate metadata, fallback search links, and illustration prompts. It does not automatically clear rights or insert images into a video.
 
-## Core workflow
+## Production checks
 
-1. Create a source-ledger entry for the athlete and sport.
-2. Verify career, financial, and legal claims against primary records.
-3. Generate a `ScriptBrief` and human-review every sentence.
-4. Run the script image planner; verify relevance, license, and attribution for every selected image.
-5. Supply reviewed media, narration, facts, and sources as composition props.
-6. Add licensed SFX at exact seconds relative to the full narration timeline.
-7. Preview in Remotion Studio and proof captions and source credits.
-8. Render the MP4 and export captions/source records.
-9. Complete the final publication checklist before uploading.
-
-## Important boundaries
-
-- No claim is confirmed by this code until a human verifies it in primary sources.
-- No image is cleared merely because its search result was free or reusable.
-- AI illustrations must be labeled as illustrations, never as authentic archival photographs.
-- Bankruptcy, legal proceedings, and disputed allegations require careful attribution.
-- Audience-retention techniques may improve structure, but they do not guarantee YouTube views.
+1. Verify facts using primary sources; AI output is not fact-checking.
+2. Review every proposed image for relevance, exact-file licensing, commercial permissions, and attribution.
+3. Label generated visuals as illustrations, never as authentic archival photographs.
+4. Review the Remotion preview, captions, audio, credits, and final render before publishing.
