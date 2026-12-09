@@ -10,6 +10,12 @@ export type DossierProps = {
   sources: string[];
   imageUrl?: string;
   audioUrl?: string;
+  soundEffects?: Array<{
+    url: string;
+    name: 'sting' | 'archive-pulse' | 'page-turn' | 'tension-rise' | 'resolution';
+    startSeconds: number;
+    volume?: number;
+  }>;
 };
 
 export const defaultProps: DossierProps = {
@@ -17,9 +23,9 @@ export const defaultProps: DossierProps = {
   subtitle: 'A sports documentary about ambition, pressure, and what the record reveals',
   eyebrow: 'A VINTAGE DOSSIER • SPORTS, MONEY & LEGACY',
   facts: [
-    {heading: 'The promise', text: 'Start with the verified moment that made the athlete look unstoppable—and the question it left unanswered.'},
-    {heading: 'The pressure', text: 'Follow the documented decisions, people, and institutions around the story. Do not reduce a complicated life to one easy explanation.'},
-    {heading: 'The record', text: 'Build toward what primary sources establish, what remains disputed, and what the audience can reasonably conclude.'}
+    {heading: 'The promise', text: 'The verified moment that made the athlete look unstoppable—and the question it left unanswered.'},
+    {heading: 'The pressure', text: 'The documented decisions, people, and institutions around the story, without reducing a complicated life to one easy explanation.'},
+    {heading: 'The record', text: 'What primary sources establish, what remains disputed, and what the audience can reasonably conclude.'}
   ],
   sources: ['Primary records and reputable reporting', 'Attribution for disputed claims', 'Image credits and usage rights']
 };
@@ -40,6 +46,10 @@ export const CelebrityDossier: React.FC<DossierProps> = (props) => {
   if (frame >= outroStart) {
     return (
       <AbsoluteFill className="outro">
+        {props.audioUrl ? <Audio src={props.audioUrl} /> : null}
+        {props.soundEffects?.filter((effect) => Math.abs(frame / fps - effect.startSeconds) < 4).map((effect) => (
+          <Audio key={`${effect.name}-${effect.startSeconds}`} src={effect.url} startFrom={0} volume={effect.volume ?? 0.22} />
+        ))}
         <div className="stamp">THE DOSSIER</div>
         <h1>What the record shows<br/>matters more than the myth.</h1>
         <div className="sources">
@@ -53,6 +63,10 @@ export const CelebrityDossier: React.FC<DossierProps> = (props) => {
     return (
       <AbsoluteFill className="intro" style={{opacity: intro}}>
         {props.imageUrl ? <Img src={props.imageUrl} className="backgroundImage" /> : null}
+        {props.audioUrl ? <Audio src={props.audioUrl} /> : null}
+        {props.soundEffects?.filter((effect) => Math.abs(frame / fps - effect.startSeconds) < 4).map((effect) => (
+          <Audio key={`${effect.name}-${effect.startSeconds}`} src={effect.url} startFrom={0} volume={effect.volume ?? 0.22} />
+        ))}
         <div className="vignette" />
         <div className="content">
           <div className="eyebrow">{props.eyebrow}</div>
@@ -66,13 +80,16 @@ export const CelebrityDossier: React.FC<DossierProps> = (props) => {
   return (
     <AbsoluteFill className="scene">
       {props.imageUrl ? <Img src={props.imageUrl} className="backgroundImage" /> : null}
+      {props.audioUrl ? <Audio src={props.audioUrl} /> : null}
+      {props.soundEffects?.filter((effect) => Math.abs(frame / fps - effect.startSeconds) < 4).map((effect) => (
+        <Audio key={`${effect.name}-${effect.startSeconds}`} src={effect.url} startFrom={0} volume={effect.volume ?? 0.22} />
+      ))}
       <div className="vignette" />
       <div className="fact" style={{opacity: reveal, transform: `translateY(${interpolate(reveal, [0, 1], [60, 0])}px)`}}>
         <div className="counter">CHAPTER {String(factIndex + 1).padStart(2, '0')} / {String(sceneCount).padStart(2, '0')}</div>
         <h2>{fact.heading}</h2>
         <p>{fact.text}</p>
       </div>
-      {props.audioUrl ? <Audio src={props.audioUrl} /> : null}
       <div className="badge">DOCUMENTARY DOSSIER</div>
     </AbsoluteFill>
   );
