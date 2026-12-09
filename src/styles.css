@@ -33,3 +33,5 @@
 .outro h1 { font-size: 84px; text-transform: uppercase; }
 .stamp { border: 5px solid var(--gold); color: var(--gold); font-size: 34px; font-weight: 900; padding: 18px 30px; margin-bottom: 50px; transform: rotate(-2deg); }
 .sources { text-align: left; font-size: 34px; }
+.progressTrack { width: 760px; height: 22px; border: 3px solid var(--gold); margin: 40px 0 20px; }
+.progressFill { height: 100%; background: var(--gold); transition: width 80ms linear; }

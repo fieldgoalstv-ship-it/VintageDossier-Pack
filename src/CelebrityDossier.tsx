@@ -52,7 +52,7 @@ export const CelebrityDossier: React.FC<DossierProps> = (props) => {
         const startFrame = Math.round(effect.startSeconds * fps);
         if (startFrame >= durationInFrames) return null;
         return (
-          <Sequence key={`${effect.name}-${effect.startSeconds}`} from={startFrame}>
+          <Sequence key={`${effect.name}-${effect.startSeconds}`} from={startFrame} durationInFrames={durationInFrames - startFrame}>
             <Audio src={effect.url} volume={effect.volume ?? 0.22} />
           </Sequence>
         );
@@ -60,10 +60,11 @@ export const CelebrityDossier: React.FC<DossierProps> = (props) => {
     </>
   );
 
+  let visual: React.ReactNode;
+
   if (frame >= outroStart) {
-    return (
+    visual = (
       <AbsoluteFill className="outro">
-        {audioAndEffects}
         <div className="stamp">THE DOSSIER</div>
         <h1>What the record shows<br/>matters more than the myth.</h1>
         <div className="sources">
@@ -71,12 +72,9 @@ export const CelebrityDossier: React.FC<DossierProps> = (props) => {
         </div>
       </AbsoluteFill>
     );
-  }
-
-  if (frame < introEnd) {
-    return (
+  } else if (frame < introEnd) {
+    visual = (
       <AbsoluteFill className="intro" style={{opacity: intro}}>
-        {audioAndEffects}
         {props.imageUrl ? <Img src={props.imageUrl} className="backgroundImage" /> : null}
         <div className="vignette" />
         <div className="content">
@@ -86,19 +84,25 @@ export const CelebrityDossier: React.FC<DossierProps> = (props) => {
         </div>
       </AbsoluteFill>
     );
+  } else {
+    visual = (
+      <AbsoluteFill className="scene">
+        {props.imageUrl ? <Img src={props.imageUrl} className="backgroundImage" /> : null}
+        <div className="vignette" />
+        <div className="fact" style={{opacity: reveal, transform: `translateY(${interpolate(reveal, [0, 1], [60, 0])}px)`}}>
+          <div className="counter">CHAPTER {String(factIndex + 1).padStart(2, '0')} / {String(sceneCount).padStart(2, '0')}</div>
+          <h2>{fact.heading}</h2>
+          <p>{fact.text}</p>
+        </div>
+        <div className="badge">DOCUMENTARY DOSSIER</div>
+      </AbsoluteFill>
+    );
   }
 
   return (
-    <AbsoluteFill className="scene">
+    <AbsoluteFill>
       {audioAndEffects}
-      {props.imageUrl ? <Img src={props.imageUrl} className="backgroundImage" /> : null}
-      <div className="vignette" />
-      <div className="fact" style={{opacity: reveal, transform: `translateY(${interpolate(reveal, [0, 1], [60, 0])}px)`}}>
-        <div className="counter">CHAPTER {String(factIndex + 1).padStart(2, '0')} / {String(sceneCount).padStart(2, '0')}</div>
-        <h2>{fact.heading}</h2>
-        <p>{fact.text}</p>
-      </div>
-      <div className="badge">DOCUMENTARY DOSSIER</div>
+      {visual}
     </AbsoluteFill>
   );
 };

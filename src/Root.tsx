@@ -14,7 +14,6 @@ export const Root: React.FC = () => {
         width={1080}
         height={1920}
         defaultProps={defaultProps}
-        schema={undefined}
       />
       <Composition
         id="RenderProgress"

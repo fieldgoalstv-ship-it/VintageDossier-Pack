@@ -1,35 +1,39 @@
-# AI Remotion Video Studio
+# VintageDossier Sports Remotion Studio
 
-A documentary-style Remotion studio for YouTube stories about **sports, athletes, wealth, bankruptcy, and legal battles**. World Cup stories are one possible subject—not the limit.
-
-The visual direction follows the uploaded VintageDossier documentary pack: archival, evidence-led, cinematic dossier storytelling. Use restrained vintage textures, monochrome/archival imagery, strong typographic chapter cards, dated evidence and source citations, measured narration, and a clear story arc. Preserve that documentary identity rather than switching to a generic social-media template.
-
-## Storytelling goals
-
-Scripts are designed to earn attention with a specific opening question or contradiction, human stakes, carefully paced reveals, and a satisfying payoff. They should sound like a thoughtful person telling a true story—not a formula, a listicle, or an overhyped trailer. Retention techniques are editorial guidance, not a promise of YouTube views or watch time.
+A vintage documentary-style vertical video studio for verified sports stories, with modules for research, scripts, licensed image discovery, narration, sound effects, captions, rendering, and publication checks.
 
 ## Start
 
 ```bash
 npm install
-npm run dev
+npm run studio
 ```
 
 ## Render
 
-Provide a licensed image URL, verified story facts, sources, and an audio URL via `CelebrityDossier` props. For a local render:
-
 ```bash
 npm run render
+npm run render:short
+npm run render:landscape
+npm run build
 ```
 
-## Research and publishing guardrails
+## Core workflow
 
-- Cover any sport and level; do not assume the subject must be a World Cup winner.
-- Verify athletic records and every financial or legal claim against primary records where available.
-- Attribute claims, link sources, and distinguish allegations, charges, settlements, judgments, insolvency proceedings, and rumors.
-- Use licensed or public-domain imagery and preserve credits. When no suitable image is found, provide a precise search phrase and a generation prompt as separate fallbacks.
-- Avoid unsupported causation, medical speculation, and sensational claims. Do not frame a person as bankrupt unless reliable evidence supports that exact description.
-- Strong hooks must be truthful: do not invent dialogue, scenes, stakes, or facts to manufacture suspense.
+1. Create a source-ledger entry for the athlete and sport.
+2. Verify the career, financial, and legal claims against primary records.
+3. Generate a `ScriptBrief` and human-review every sentence.
+4. Discover an image through the image module, then verify the live license.
+5. Supply `imageUrl`, `audioUrl`, `soundEffects`, facts, and sources as composition props.
+6. Add licensed SFX at exact seconds relative to the full narration timeline.
+7. Preview in Remotion Studio and proof captions and source credits.
+8. Render the MP4 and export captions/source records.
+9. Complete the final publication checklist before uploading.
 
-The project includes a 9:16 Remotion dossier composition and a structured, human-voiced retention-script framework. Research and image discovery feed the composition props.
+## Important boundaries
+
+- No claim is confirmed by this code until a human verifies it in primary sources.
+- No image is cleared merely because its search result was free or reusable.
+- AI illustrations must be labeled as illustrations, never as authentic archival photographs.
+- Bankruptcy, legal proceedings, and disputed allegations require careful attribution.
+- Audience-retention techniques may improve structure, but they do not guarantee YouTube views.
