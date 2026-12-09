@@ -18,13 +18,23 @@ npm run render:landscape
 npm run build
 ```
 
+## Turn a script into an image plan
+
+Save your narration as `script.txt` and separate intended scenes with blank lines. Then run:
+
+```bash
+npm run plan:images -- --script=script.txt --subject="Athlete name" --sport="boxing" --out=Out/image-plan.json
+```
+
+The planner searches Wikimedia Commons for each script beat and writes image candidates, source/license details, fallback search links, and a conceptual-illustration prompt when a beat needs a fallback. See [docs/SCRIPT-TO-IMAGES.md](docs/SCRIPT-TO-IMAGES.md). It does not automatically download images or place them into the video; review rights and relevance before using anything.
+
 ## Core workflow
 
 1. Create a source-ledger entry for the athlete and sport.
-2. Verify the career, financial, and legal claims against primary records.
+2. Verify career, financial, and legal claims against primary records.
 3. Generate a `ScriptBrief` and human-review every sentence.
-4. Discover an image through the image module, then verify the live license.
-5. Supply `imageUrl`, `audioUrl`, `soundEffects`, facts, and sources as composition props.
+4. Run the script image planner; verify relevance, license, and attribution for every selected image.
+5. Supply reviewed media, narration, facts, and sources as composition props.
 6. Add licensed SFX at exact seconds relative to the full narration timeline.
 7. Preview in Remotion Studio and proof captions and source credits.
 8. Render the MP4 and export captions/source records.
