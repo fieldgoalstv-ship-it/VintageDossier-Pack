@@ -13,21 +13,21 @@ export type DossierProps = {
 };
 
 export const defaultProps: DossierProps = {
-  title: 'WORLD CUP WINNERS WHO LOST EVERYTHING',
-  subtitle: 'How fame, fortune, and football collided',
-  eyebrow: 'WEALTH • BANKRUPTCY • LEGAL BATTLES',
+  title: 'THE PRICE OF THE PERFECT CAREER',
+  subtitle: 'A sports documentary about ambition, pressure, and what the record reveals',
+  eyebrow: 'A VINTAGE DOSSIER • SPORTS, MONEY & LEGACY',
   facts: [
-    {heading: 'The rise', text: 'A World Cup winner reached extraordinary wealth—but elite fame can create the illusion that the money will never stop.'},
-    {heading: 'The pressure', text: 'Bad investments, expensive entourages, tax disputes, and legal costs are recurring pressure points—not proof of a simple villain or hero.'},
-    {heading: 'The fall', text: 'Use court filings and primary reporting to separate documented losses from rumors, exaggerations, and recycled tabloid claims.'}
+    {heading: 'The promise', text: 'Start with the verified moment that made the athlete look unstoppable—and the question it left unanswered.'},
+    {heading: 'The pressure', text: 'Follow the documented decisions, people, and institutions around the story. Do not reduce a complicated life to one easy explanation.'},
+    {heading: 'The record', text: 'Build toward what primary sources establish, what remains disputed, and what the audience can reasonably conclude.'}
   ],
-  sources: ['Research every claim', 'Use court filings and direct interviews', 'Distinguish allegations from judgments']
+  sources: ['Primary records and reputable reporting', 'Attribution for disputed claims', 'Image credits and usage rights']
 };
 
 export const CelebrityDossier: React.FC<DossierProps> = (props) => {
   const frame = useCurrentFrame();
   const {fps, durationInFrames} = useVideoConfig();
-  const sceneCount = props.facts.length;
+  const sceneCount = Math.max(1, props.facts.length);
   const sceneLength = Math.floor(durationInFrames / (sceneCount + 2));
   const introEnd = sceneLength;
   const factIndex = Math.max(0, Math.min(sceneCount - 1, Math.floor((frame - introEnd) / sceneLength)));
@@ -40,8 +40,8 @@ export const CelebrityDossier: React.FC<DossierProps> = (props) => {
   if (frame >= outroStart) {
     return (
       <AbsoluteFill className="outro">
-        <div className="stamp">SOURCE CHECKED</div>
-        <h1>Don’t believe the headline.<br/>Check the record.</h1>
+        <div className="stamp">THE DOSSIER</div>
+        <h1>What the record shows<br/>matters more than the myth.</h1>
         <div className="sources">
           {props.sources.map((source) => <p key={source}>• {source}</p>)}
         </div>
@@ -68,12 +68,12 @@ export const CelebrityDossier: React.FC<DossierProps> = (props) => {
       {props.imageUrl ? <Img src={props.imageUrl} className="backgroundImage" /> : null}
       <div className="vignette" />
       <div className="fact" style={{opacity: reveal, transform: `translateY(${interpolate(reveal, [0, 1], [60, 0])}px)`}}>
-        <div className="counter">{String(factIndex + 1).padStart(2, '0')} / {String(sceneCount).padStart(2, '0')}</div>
+        <div className="counter">CHAPTER {String(factIndex + 1).padStart(2, '0')} / {String(sceneCount).padStart(2, '0')}</div>
         <h2>{fact.heading}</h2>
         <p>{fact.text}</p>
       </div>
       {props.audioUrl ? <Audio src={props.audioUrl} /> : null}
-      <div className="badge">2-MINUTE DOSSIER</div>
+      <div className="badge">DOCUMENTARY DOSSIER</div>
     </AbsoluteFill>
   );
 };
