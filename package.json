@@ -1,0 +1,21 @@
+{
+  "name": "ai-remotion-video-studio",
+  "private": true,
+  "scripts": {
+    "dev": "remotion studio",
+    "build": "remotion render src/index.ts Out/out.mp4 --composition=CelebrityDossier",
+    "render": "remotion render src/index.ts CelebrityDossier Out/out.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.240",
+    "@remotion/transitions": "4.0.240",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "remotion": "4.0.240"
+  },
+  "devDependencies": {
+    "@types/react": "19.0.0",
+    "@types/react-dom": "19.0.0",
+    "typescript": "5.7.2"
+  }
+}
