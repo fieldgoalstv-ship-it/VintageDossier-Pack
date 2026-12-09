@@ -6,7 +6,7 @@
     "dev": "remotion studio",
     "render": "remotion render src/index.ts CelebrityDossier Out/out.mp4",
     "render:short": "remotion render src/index.ts CelebrityDossier Out/short.mp4",
-    "render:landscape": "remotion render src/index.ts CelebrityDossier Out/landscape.mp4 --width=1920 --height=1080",
+    "render:landscape": "remotion render src/index.ts CelebrityDossierLandscape Out/landscape.mp4",
     "check": "tsc --noEmit",
     "build": "npm run check && remotion render src/index.ts CelebrityDossier Out/out.mp4"
   },

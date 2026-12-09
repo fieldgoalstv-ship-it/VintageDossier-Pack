@@ -35,3 +35,13 @@
 .sources { text-align: left; font-size: 34px; }
 .progressTrack { width: 760px; height: 22px; border: 3px solid var(--gold); margin: 40px 0 20px; }
 .progressFill { height: 100%; background: var(--gold); transition: width 80ms linear; }
+
+@media (min-aspect-ratio: 1/1) {
+  .content { left: 120px; right: 120px; bottom: 100px; }
+  .intro h1 { max-width: 1500px; font-size: 84px; line-height: .95; }
+  .intro p { font-size: 30px; }
+  .fact { left: 140px; right: 140px; top: 260px; }
+  .fact h2 { font-size: 68px; }
+  .fact p { max-width: 1500px; font-size: 38px; }
+  .sources { max-width: 1500px; font-size: 26px; }
+}

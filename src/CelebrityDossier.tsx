@@ -42,7 +42,7 @@ export const CelebrityDossier: React.FC<DossierProps> = (props) => {
   const fact = props.facts[factIndex] ?? props.facts[0];
   const localFrame = frame - introEnd - factIndex * sceneLength;
   const reveal = spring({frame: localFrame, fps, config: {damping: 18, stiffness: 120}});
-  const intro = interpolate(frame, [0, 30], [0, 1], {extrapolateRight: 'clamp'});
+  const intro = interpolate(frame, [0, 30], [0.12, 1], {extrapolateRight: 'clamp'});
   const outroStart = durationInFrames - sceneLength;
 
   const audioAndEffects = (
@@ -61,15 +61,12 @@ export const CelebrityDossier: React.FC<DossierProps> = (props) => {
   );
 
   let visual: React.ReactNode;
-
   if (frame >= outroStart) {
     visual = (
       <AbsoluteFill className="outro">
         <div className="stamp">THE DOSSIER</div>
         <h1>What the record shows<br/>matters more than the myth.</h1>
-        <div className="sources">
-          {props.sources.map((source) => <p key={source}>• {source}</p>)}
-        </div>
+        <div className="sources">{props.sources.map((source) => <p key={source}>• {source}</p>)}</div>
       </AbsoluteFill>
     );
   } else if (frame < introEnd) {
@@ -99,10 +96,5 @@ export const CelebrityDossier: React.FC<DossierProps> = (props) => {
     );
   }
 
-  return (
-    <AbsoluteFill>
-      {audioAndEffects}
-      {visual}
-    </AbsoluteFill>
-  );
+  return <AbsoluteFill>{audioAndEffects}{visual}</AbsoluteFill>;
 };
